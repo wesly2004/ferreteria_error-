@@ -1,0 +1,33 @@
+{% extends 'store/base.html' %}
+{% block title %}Inicio - Ferretería{% endblock %}
+{% block content %}
+<div class="row align-items-center">
+  <div class="col-md-6">
+    <h1>Bienvenido a Ferretería Innovacen (clon)</h1>
+    <p>Encuentra las mejores herramientas y materiales para tus proyectos.</p>
+    <a href="{% url 'store:productos' %}" class="btn btn-primary">Ver Productos</a>
+  </div>
+  <div class="col-md-6">
+    <img src="{% static 'imagenes/hero.jpg' %}" alt="hero" class="img-fluid">
+  </div>
+</div>
+
+<hr>
+
+<h2>Productos destacados</h2>
+<div class="row">
+  {% for p in featured %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <img src="{% static 'imagenes/product_placeholder.png' %}" class="card-img-top" alt="{{ p.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ p.name }}</h5>
+        <p class="card-text">{{ p.short }}</p>
+        <p class="card-text fw-bold">{{ p.price }}</p>
+        <a href="{% url 'store:producto_detail' p.slug %}" class="btn btn-outline-primary btn-sm">Ver</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
